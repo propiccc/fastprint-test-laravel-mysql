@@ -176,18 +176,10 @@ const Login = () => {
                     alt="Login Illustration"
                     className="w-[600px] mb-8 drop-shadow-2xl"
                 />
-                <h1 className="text-3xl font-extrabold text-center">
-                    Welcome Back, ready to empower your <br /> career journey
-                    with <span className="font-bold">ReKa.id</span>
-                </h1>
             </div>
             {/* Right Section */}
             <div className="flex flex-col justify-center items-center bg-gray-50 px-6 py-10">
                 <div className="w-full max-w-md space-y-6">
-                    <h2 className="text-center text-6xl font-bold text-reka-primary-light">
-                        ReKa<span className="text-yellow-400">.</span>
-                        <span className="text-reka-primary-light">id</span>
-                    </h2>
                     <h3 className="text-center text-xl font-semibold text-gray-700">
                         Login to your account
                     </h3>
@@ -257,25 +249,6 @@ const Login = () => {
                                 or
                             </span>
                             <div className="flex-grow border-t border-gray-300"></div>
-                        </div>
-
-                        <p className="text-center text-sm text-gray-600">
-                            Don't have an account?{" "}
-                            <a
-                                href="/register"
-                                className="text-reka-primary-light font-semibold hover:underline"
-                            >
-                                Register
-                            </a>
-                        </p>
-
-                        <div className="flex justify-center pt-4 border-t border-gray-200">
-                            <Link
-                                to="/"
-                                className="text-reka-primary-light font-semibold hover:underline flex items-center gap-2"
-                            >
-                                <span>←</span> Back to Home
-                            </Link>
                         </div>
                     </form>
                 </div>
