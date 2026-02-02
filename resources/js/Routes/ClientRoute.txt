@@ -1,0 +1,24 @@
+import React from 'react'
+import NotFound from '../Components/NotFound'
+import DashboardLayout from '../Layouts/DashboardLayout'
+import { Route, Routes } from 'react-router-dom'
+import MainLayout from '../Layouts/MainLayout'
+
+import Home from "../Pages/View/HomePage";
+
+
+
+const ClientRoute = () => {
+return (
+<Routes>
+    <Route path="/" element={<MainLayout />}>
+    {/* Child route: Home */}
+    <Route index element={<Home />} />
+    </Route>
+
+    <Route path="/*" element={<NotFound />} />
+</Routes>
+)
+}
+
+export default ClientRoute

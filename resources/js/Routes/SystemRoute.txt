@@ -1,0 +1,108 @@
+import React, { lazy, useState } from "react";
+import { Routes, Route, useLocation } from "react-router-dom";
+
+
+
+// ? Default Component
+import NotFoundDashboard from '../Components/DashboardNotFound'
+
+
+// ? Auth Page
+import { AnimatePresence, motion } from "framer-motion";
+import Login from "../Pages/Auth/Login";
+import Register from "../Pages/Auth/Register";
+import AuthMiddleware from "./middleware/AuthMiddleware";
+import AuthPage from "../Pages/Auth/Auth";
+
+// ? Dashboard Components
+// const DashboardLayout = lazy(() => import("../Layouts/SystemLayout"));
+const DashboardLayout = lazy(() => import("../Layouts/DashboardLayout"));
+
+// ? View
+// const HomeIndex = lazy(() => import("../Pages/Systems/TokenTest"));
+
+// ? Dashboard View
+// const DashboardIndex = lazy(() => import("../Pages/Systems/Dashboard/Index"));
+
+// ? Master
+// const PostsIndex = lazy(() => import("../Pages/Systems/Posts/Index"));
+// const TagsIndex = lazy(() => import("../Pages/Systems/Tags/Index"));
+
+const SystemRoute = () => {
+    const location = useLocation();
+
+    const [componentRegistry, setComponentRegistry] = useState({
+        'UserIndex': lazy(() => import("../Pages/Systems/Master/Users/Index")),
+        'RoleIndex': lazy(() => import("../Pages/Systems/Master/Role/Index")),
+        'SettingRole': lazy(() => import("../Pages/Systems/Master/Role/SettingRole")),
+        'PermissionIndex': lazy(() => import("../Pages/Systems/Master/Permissions/Index")),
+        'AccessMenuIndex': lazy(() => import("../Pages/Systems/Master/AccessMenus/Index")),
+        'TokenTest': lazy(() => import("../Pages/Systems/TokenTest")),
+    });
+
+
+    // Component untuk render dynamic route
+    const DynamicRoute = ({ componentName }) => {
+        const Component = componentRegistry[componentName];
+        if (!Component) {
+            console.error(`Component ${componentName} not found in registry`);
+            return <NotFoundDashboard />;
+        }
+
+        return <Component />;
+    };
+
+
+    return (
+        
+            <AnimatePresence mode="wait">
+                <Routes location={location} key={location.pathname}>
+
+                    <Route path="/login" element={
+                                <motion.div
+                                    initial={{ x: 100, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    exit={{ x: -100, opacity: 0 }}
+                                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                                >
+                                    <Login />
+                                </motion.div>
+                            } />
+                    <Route path="/register" element={
+                                <motion.div
+                                    initial={{ x: -100, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    exit={{ x: 100, opacity: 0 }}
+                                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                                >
+                                    <Register />
+                                </motion.div>
+                            } />
+                    <Route path="/auth" element={
+                                <motion.div
+                                    initial={{ x: -100, opacity: 0 }}
+                                    animate={{ x: 0, opacity: 1 }}
+                                    exit={{ x: 100, opacity: 0 }}
+                                    transition={{ duration: 0.6, ease: "easeInOut" }}
+                                >
+                                    <AuthPage />
+                                </motion.div>
+                            } />
+
+                    <Route element={<AuthMiddleware />}>
+                        <Route path="/system" element={<DashboardLayout />}>
+                            <Route path="master/user" element={DynamicRoute({ componentName: "UserIndex" })} />
+                            <Route path="master/roles" element={DynamicRoute({ componentName: "RoleIndex" })} />
+                            <Route path="master/roles/:uuid/setting-permission" element={DynamicRoute({ componentName: "SettingRole" })} />
+                            <Route path="master/permissions" element={DynamicRoute({ componentName: "PermissionIndex" })} />
+                            <Route path="master/access_menus" element={DynamicRoute({ componentName: "AccessMenuIndex" })} />
+                            <Route path="*" element={<NotFoundDashboard />} />
+                        </Route>
+                    </Route>
+                </Routes>
+            </AnimatePresence>
+        
+    )
+}
+
+export default SystemRoute
